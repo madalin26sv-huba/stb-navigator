@@ -676,7 +676,7 @@ function App(){
             <p className="stopHint">
               {stopLoading?
                 "Se actualizează sosirile…":
-                "Estimări furnizate de TPBI · actualizare automată la 12 secunde"}
+                "Sosiri INFO STB sau orar GTFS · actualizare automată la 12 secunde"}
             </p>
 
             {stopError&&<div className="noArrival">{stopError}</div>}
@@ -690,7 +690,7 @@ function App(){
                     <small>
                       {a.time?`Sosire estimată ${a.time}`:"Sosire estimată indisponibilă"}
                       {" · "}
-                      {a.headsign||a.direction||"Sens necunoscut"}
+                      {a.headsign||a.direction||"Sens necunoscut"}{" · "}{a.source||"orar"}
                     </small>
                   </div>
                 )}

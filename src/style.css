@@ -1,0 +1,268 @@
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:#0b1220;color:#e8eef8}header{height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;background:#111c2e;border-bottom:1px solid #26344a}.brand{display:flex;align-items:center;gap:11px}.brand b{display:block;font-size:18px}.brand small{display:block;color:#9eacc1;font-size:11px;margin-top:2px}.logo{background:#2678d4;border-radius:12px;padding:8px 12px;font-size:22px}.liveDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#32d583;margin-right:6px;box-shadow:0 0 0 3px #32d58322}.status{font-size:12px;color:#9eb8d7;background:#1a2c43;padding:8px 12px;border-radius:20px}main{display:grid;grid-template-columns:350px 1fr;height:calc(100vh - 106px)}aside{overflow:auto;background:#111c2e;border-right:1px solid #26344a;padding:16px}.search input,.placeSearch input{width:100%;padding:12px;border-radius:9px;border:1px solid #34445c;background:#0c1626;color:#fff;outline:none}.filters{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}.filters button,.detail button{border:0;border-radius:7px;padding:8px 9px;background:#22334a;color:#cbd8e8;font-size:11px;cursor:pointer}.filters button.active{background:#2678d4;color:white}.count{font-size:12px;color:#9eacc1;margin:17px 0 8px}.lines{display:grid;gap:6px}.line{display:flex;align-items:center;gap:12px;width:100%;padding:9px;background:#17263a;border:1px solid transparent;border-radius:9px;color:#eaf1fa;text-align:left;cursor:pointer}.line:hover,.line.chosen{border-color:#398be0;background:#1b304a}.lineNo{min-width:48px;text-align:center;padding:7px 4px;border-radius:6px;font-weight:800;color:white}.lineType{font-size:11px;color:#9eacc1;flex:1}.placeSearch{border-top:1px solid #2a3a50;margin-top:18px;padding-top:16px;display:grid;gap:9px}.place{font-size:12px;padding:8px;background:#1a2b41;border:0;border-radius:6px;color:#e8eef8;text-align:left;cursor:pointer}.mapArea{position:relative;min-width:0;overflow:hidden}#map{height:100%;width:100%;background:#d9e1e8}.detail{position:absolute;z-index:500;left:14px;top:14px;background:#111c2e;color:#fff;border:1px solid #3a4b64;border-radius:10px;padding:12px 14px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 24px #0005;font-size:13px}.detail span{color:#b4c3d6}.detail button{background:#2678d4;color:white}.stationPanel{position:absolute;z-index:450;right:12px;top:70px;bottom:12px;width:min(390px,46%);overflow:auto;background:#101b2cF5;border:1px solid #3a4b64;border-radius:12px;box-shadow:0 8px 30px #0007;padding:14px}.panelHead{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #34445c;padding-bottom:10px}.panelHead span{font-size:11px;color:#9eacc1}.direction h3{font-size:12px;color:#8fc2ff;margin:15px 0 8px}.direction ol{list-style:none;padding:0;margin:0}.direction li{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid #26364a;padding:6px 2px}.stationDot{width:9px;height:9px;border:2px solid #62aaff;border-radius:50%;flex:none}.stationText{display:grid;gap:3px;flex:1}.stationText b{font-size:12px;font-weight:600}.stationText small{font-size:10px;color:#91a4bc}.seq{font-size:10px;color:#70849e}.error{font-size:12px;color:#ffb4a9;background:#442522;border:1px solid #85443b;padding:9px;border-radius:8px;margin:8px 0}footer{height:38px;display:flex;align-items:center;padding:0 18px;color:#8091a8;font-size:11px;background:#0b1220}@media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:42vh 1fr;height:calc(100vh - 106px)}aside{order:2;border-right:0;border-top:1px solid #26344a}.mapArea{order:1}.detail{left:8px;top:8px;right:8px;justify-content:space-between}.stationPanel{top:60px;right:7px;bottom:7px;width:min(340px,75%)}.status{display:none}}
+.directionLabel{display:block;color:#9eacc1;font-size:11px;margin:14px 0 6px}.directionSelect{width:100%;padding:11px;border:1px solid #3b506b;border-radius:8px;background:#1a2b41;color:#f1f6fc;font-size:12px}.liveStatus{font-size:11px;color:#a8c9eb;margin:10px 0;display:flex;align-items:center;min-height:17px}.offline{color:#ffb4a9}.stationList{list-style:none;padding:0;margin:0}.stationList li{display:flex;align-items:center;gap:10px;min-height:50px;border-bottom:1px solid #26364a;padding:7px 2px}.bus-marker{font-size:23px;text-align:center;line-height:30px;text-shadow:0 1px 3px #fff}
+
+.regional-bus-marker{background:transparent!important;border:0!important}.regional-bus-marker img{display:block;width:76px;height:54px;object-fit:cover;border:2px solid #fff;border-radius:9px;box-shadow:0 2px 9px #0008;background:#fff}
+
+/* STB Navigator mobile refresh */
+.brandLogo{width:48px;height:48px;object-fit:contain;border-radius:13px;background:#fff;box-shadow:0 4px 18px #e31b3328}.brand b{font-size:19px;letter-spacing:-.3px}.app{background:radial-gradient(ellipse at 85% 0%,#1d3150 0%,#0b1220 48%)}.stationTap{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:7px 4px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}.stationTap:active{background:#243a55}.stationTap .stationText{flex:1}.stationTap .seq{color:#ff6879;font-weight:700}.stopDetail{position:absolute;z-index:650;left:16px;bottom:16px;width:min(390px,calc(100% - 32px));max-height:55%;overflow:auto;background:#101d31f7;border:1px solid #e52c454d;border-radius:18px;padding:18px;box-shadow:0 14px 50px #0009;backdrop-filter:blur(16px)}.stopClose{float:right;border:0;border-radius:10px;background:#263a54;color:#fff;font-size:23px;width:34px;height:34px}.stopEyebrow{font-size:10px;letter-spacing:1.6px;color:#ff6b7b;font-weight:800}.stopDetail h2{font-size:20px;margin:8px 36px 5px 0}.stopHint{font-size:12px;color:#a9bad0;margin:0 0 12px}.arrivalList{display:grid;gap:7px}.arrivalRow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;background:#1a2c43;border:1px solid #30445e;border-radius:12px;padding:11px 13px}.arrivalLine{font-size:12px;color:#a9bad0}.arrivalRow strong{grid-row:span 2;color:#fff;font-size:20px}.arrivalRow small{font-size:11px;color:#839ab5}.noArrival{font-size:12px;line-height:1.5;color:#c2cede;background:#1a2c43;padding:13px;border-radius:11px}.place{display:flex;justify-content:space-between;align-items:center;gap:8px}.place span{color:#ff7886;font-size:10px;white-space:nowrap}
+@media(max-width:760px){header{height:62px;padding:0 13px}.brandLogo{width:42px;height:42px}.brand b{font-size:16px}main{display:flex;flex-direction:column-reverse;height:calc(100dvh - 94px)}aside{flex:1;min-height:0;padding:12px;overflow:auto}.mapArea{height:42vh;min-height:250px;flex:none}.lines{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.line{padding:8px;gap:7px}.lineNo{min-width:42px}.stationPanel{top:58px;right:8px;bottom:8px;width:min(340px,calc(100% - 16px));max-height:calc(100% - 66px)}.stopDetail{left:8px;bottom:8px;width:calc(100% - 16px);max-height:48%;padding:15px}.detail{font-size:11px}.status{display:none}footer{height:32px;font-size:9px}}
+
+/* Desktop and laptop layout refinements */
+@media (min-width:761px){
+  header{height:76px;padding:0 clamp(20px,3vw,48px)}
+  main{height:calc(100vh - 114px);grid-template-columns:clamp(300px,25vw,390px) minmax(0,1fr)}
+  aside{padding:clamp(16px,1.5vw,24px)}
+  .lines{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .line{min-height:54px;padding:10px}
+  .lineNo{min-width:52px}
+  .mapArea{min-height:520px}
+  .stationPanel{width:clamp(340px,31vw,440px);right:18px;top:76px;bottom:18px;padding:18px}
+  .detail{left:18px;top:18px;max-width:calc(100% - 500px)}
+  .stopDetail{left:18px;bottom:18px;width:min(410px,calc(100% - 500px));max-height:48%;}
+  footer{height:38px}
+}
+@media (min-width:761px) and (max-width:1100px){main{grid-template-columns:290px minmax(0,1fr)}.lines{grid-template-columns:1fr}.stationPanel{width:330px}.detail{max-width:calc(100% - 370px)}.stopDetail{width:calc(100% - 370px)}}
+@media (max-width:760px){.stopDetail{z-index:700}}
+
+
+/* Winter atmosphere: lightweight, non-interactive snowfall */
+.snowLayer{position:fixed;inset:0;z-index:850;overflow:hidden;pointer-events:none}
+.snowLayer span{position:absolute;top:-24px;color:#fff;text-shadow:0 0 7px #b9dfff;animation-name:snowFall,snowDrift;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite;will-change:transform}
+@keyframes snowFall{from{transform:translateY(-28px)}to{transform:translateY(110vh)}}
+@keyframes snowDrift{0%,100%{margin-left:-10px}50%{margin-left:14px}}
+.stopDetail,.stationPanel,.detail{backdrop-filter:blur(14px)}
+.stationTap:hover{background:#223750;border-radius:9px}
+.stationTap:focus-visible,.line:focus-visible,.place:focus-visible{outline:2px solid #78baff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.snowLayer span{animation:none;top:10%;}.stationTap{scroll-behavior:auto}}
+
+
+/* Custom STB vehicle marker image */
+.bus-marker{background:transparent!important;border:0!important}
+.bus-marker img{display:block;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
+
+/* STB live vehicle marker */
+.bus-marker{background:transparent!important;border:0!important}
+.busEmoji{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:2px solid #fff;border-radius:15px;background:linear-gradient(145deg,#eaf5ff,#fff);box-shadow:0 3px 12px #0b315f66,0 0 0 2px #2878d0;color:#155ca5;font-family:system-ui,sans-serif;font-size:25px;line-height:1;transform:translateZ(0);transition:transform .18s ease,box-shadow .18s ease}
+.bus-marker:hover .busEmoji{transform:scale(1.12);box-shadow:0 5px 16px #0b315f88,0 0 0 3px #2878d0}
+.leaflet-marker-icon:focus .busEmoji{outline:3px solid #8fcaff;outline-offset:3px}
+
+.bus-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.busEmoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: white;
+  border: 3px solid #2878d0;
+  border-radius: 17px;
+  box-shadow: 0 3px 10px #0004;
+  font-size: 25px;
+}
+
+
+/* =================================
+   STB BRAND COLORS
+   ================================= */
+
+:root {
+  --bg: #07182b;
+  --panel: #102b49;
+  --panel-light: #193b60;
+  --blue: #0066b3;
+  --cyan: #45a9e8;
+  --text: #ffffff;
+  --muted: #b7c8dc;
+  --border: rgba(255,255,255,.13);
+  --green: #28c879;
+  --red: #e52336;
+}
+
+/* Fundaluri */
+.app {
+  background: #081b30;
+}
+
+.app header {
+  background: linear-gradient(110deg,#082746,#064b83);
+  border-bottom: 3px solid #e52336;
+}
+
+.app aside {
+  background: linear-gradient(160deg,#102f50,#0a2039);
+}
+
+/* Logo și titlu */
+.brand b {
+  color: #fff;
+}
+
+.brand small {
+  color: #c5d9ee;
+}
+
+.brandLogo {
+  border: 2px solid rgba(255,255,255,.75);
+}
+
+/* Căutare */
+.search input,
+.placeSearch input {
+  background: #091d33;
+  border-color: #315779;
+}
+
+.search input:focus,
+.placeSearch input:focus {
+  border-color: #e52336;
+  box-shadow: 0 0 0 3px rgba(229,35,54,.15);
+}
+
+/* Filtre */
+.filters button {
+  background: #1b4268;
+  color: #fff;
+}
+
+.filters button:hover {
+  background: #28618f;
+}
+
+.filters button.active {
+  background: #e52336;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(229,35,54,.3);
+}
+
+/* Linii */
+.line {
+  background: #173b60;
+  border-color: rgba(255,255,255,.1);
+}
+
+.line:hover {
+  background: #20517d;
+  border-color: #e52336;
+}
+
+.line.chosen {
+  background: linear-gradient(120deg,#174f80,#123354);
+  border: 1px solid #e52336;
+  box-shadow: 0 0 16px rgba(229,35,54,.13);
+}
+
+.lineNo {
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+/* Panou traseu */
+.detail {
+  background: rgba(8,35,62,.96);
+  border: 1px solid #3975a8;
+}
+
+.detail button {
+  background: #e52336;
+}
+
+.detail button:hover {
+  background: #bd1729;
+}
+
+/* Panou stații */
+.stationPanel {
+  background: rgba(9,35,60,.97);
+  border-color: #315d83;
+}
+
+.panelHead {
+  border-bottom-color: rgba(255,255,255,.14);
+}
+
+.directionSelect {
+  background: #153b60;
+  border-color: #3974a5;
+}
+
+.stationTap:hover {
+  background: rgba(0,102,179,.2);
+}
+
+.stationDot {
+  border-color: #45a9e8;
+  background: #0c2d4d;
+}
+
+.seq {
+  color: #ff6575;
+}
+
+/* Detalii stație */
+.stopDetail {
+  background: rgba(9,35,60,.98);
+  border-color: #3975a8;
+}
+
+.stopEyebrow {
+  color: #ff5366;
+}
+
+.stopClose {
+  background: #e52336;
+  border: 0;
+}
+
+.noArrival {
+  background: #173b60;
+}
+
+/* Vehicule */
+.busEmoji {
+  background: #07528e;
+  border: 2px solid #fff;
+  box-shadow:
+    0 0 0 4px rgba(229,35,54,.35),
+    0 5px 16px rgba(0,0,0,.4);
+}
+
+/* Popup vehicul */
+.leaflet-popup-content-wrapper {
+  background: #0d2b49;
+  border: 1px solid #3975a8;
+  color: #fff;
+}
+
+.leaflet-popup-tip {
+  background: #0d2b49;
+}
+
+/* Butoane și indicatori */
+.liveDot {
+  background: #2bd17e;
+  box-shadow: 0 0 12px #2bd17e;
+}
+
+.status {
+  background: #153b60;
+  border-color: #3975a8;
+}
+
+.place {
+  background: #173b60;
+  border-color: #315d83;
+}
+
+.place span {
+  color: #ff6878;
+}
+
+/* Footer */
+.app footer {
+  background: #06172a;
+  border-top: 2px solid #e52336;
+  color: #a9c2da;
+}
